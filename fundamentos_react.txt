@@ -1,0 +1,441 @@
+Fundamentos de React
+
+INTRODUCCIÓN
+
+React es una biblioteca de JavaScript para construir interfaces de usuario interactivas y dinámicas. Fue desarrollada por Facebook (ahora Meta) en 2013 y se ha convertido en una de las tecnologías más populares para el desarrollo frontend. React se basa en el paradigma de componentes reutilizables, permitiendo crear aplicaciones web escalables y mantenibles.
+
+La idea principal de React es simplificar la creación de interfaces de usuario complejas mediante el uso de componentes independientes que gestionan su propio estado y se comunican entre sí de manera predecible.
+
+---
+
+1. COMPONENTES
+
+Los componentes son los bloques básicos de construcción en React. Son piezas reutilizables de código que representan parte de la interfaz de usuario.
+
+Tipos de Componentes:
+
+a) Componentes Funcionales:
+   - Son funciones JavaScript que retornan JSX.
+   - Más simples y modernos.
+   - Pueden usar Hooks para acceder a estado y ciclo de vida.
+   - Sintaxis:
+     function MiComponente() {
+       return <h1>Hola, Mundo</h1>;
+     }
+
+b) Componentes de Clase:
+   - Clases que heredan de React.Component.
+   - Pueden usar this.state y métodos de ciclo de vida.
+   - Más verbosos que funcionales.
+   - Sintaxis:
+     class MiComponente extends React.Component {
+       render() {
+         return <h1>Hola, Mundo</h1>;
+       }
+     }
+
+Hoy en día, los componentes funcionales con Hooks son la tendencia predominante y se recomiendan para proyectos nuevos.
+
+---
+
+2. JSX (JavaScript XML)
+
+JSX es una extensión de sintaxis de JavaScript que permite escribir código HTML/XML directamente en JavaScript. Facilita la creación de interfaces declarativas y mejora la legibilidad del código.
+
+Características de JSX:
+
+- Parece HTML, pero es JavaScript.
+- Se compila a llamadas a React.createElement().
+- Permite incrustar expresiones JavaScript entre llaves {}.
+- Los atributos se escriben en camelCase (onClick, onChange).
+- Se pueden usar condicionales y loops dentro de JSX.
+
+Ejemplos:
+
+// JSX simple
+const elemento = <h1>Hola, {nombre}</h1>;
+
+// Condicional
+const componente = {
+  if (mostrar) {
+    return <p>Visible</p>;
+  }
+  return <p>Oculto</p>;
+};
+
+// Expresiones
+const edad = 25;
+const mensaje = <p>Tengo {edad} años</p>;
+
+JSX se transpila a JavaScript en tiempo de compilación, permitiendo que los navegadores lo entiendan.
+
+---
+
+3. ESTADO (State)
+
+El estado es un objeto que contiene datos que pueden cambiar durante el ciclo de vida de un componente. Cuando el estado cambia, React re-renderiza el componente.
+
+Gestión del Estado:
+
+a) En Componentes Funcionales (hook useState):
+   - Importar: import { useState } from 'react';
+   - Uso:
+     const [contador, setContador] = useState(0);
+     
+     return (
+       <div>
+         <p>Contador: {contador}</p>
+         <button onClick={() => setContador(contador + 1)}>
+           Incrementar
+         </button>
+       </div>
+     );
+
+b) En Componentes de Clase:
+   - Inicializar en constructor:
+     constructor(props) {
+       super(props);
+       this.state = { contador: 0 };
+     }
+   
+   - Acceder: this.state.contador
+   - Actualizar: this.setState({ contador: this.state.contador + 1 });
+
+Características del Estado:
+
+- Es privado y local del componente.
+- No debe modificarse directamente; siempre se usa setState o setEstado.
+- Las actualizaciones de estado son asincrónicas.
+- React agrupa las actualizaciones de estado para optimizar el rendimiento.
+
+Diferencia entre State y Props:
+
+- State: Datos internos del componente, pueden cambiar.
+- Props: Datos pasados desde afuera, inmutables dentro del componente.
+
+---
+
+4. PROPS (Propiedades)
+
+Las props son argumentos que se pasan a los componentes para configurarlos y personalizar su comportamiento. Son de solo lectura (inmutables).
+
+Cómo Funcionan:
+
+a) Pasar props:
+   <MiComponente nombre="Juan" edad={30} />
+
+b) Recibir props en Componente Funcional:
+   function MiComponente(props) {
+     return <h1>Hola, {props.nombre}</h1>;
+   }
+   
+   // O desestructuradas:
+   function MiComponente({ nombre, edad }) {
+     return <h1>Hola, {nombre}. Tienes {edad} años</h1>;
+   }
+
+c) Recibir props en Componente de Clase:
+   class MiComponente extends React.Component {
+     render() {
+       return <h1>Hola, {this.props.nombre}</h1>;
+     }
+   }
+
+Características:
+
+- Las props son datos de solo lectura; no deben modificarse dentro del componente hijo.
+- Se usan para pasar datos y funciones de padres a hijos.
+- Permiten que los componentes sean reutilizables.
+- Changes en props provocan re-renderizado del componente.
+
+---
+
+5. CICLO DE VIDA (Lifecycle)
+
+El ciclo de vida son los eventos que ocurren desde que un componente se crea hasta que se destruye.
+
+Ciclo de Vida en Componentes de Clase:
+
+a) Montaje (Mounting):
+   - constructor(): Se ejecuta primero.
+   - render(): Renderiza el componente.
+   - componentDidMount(): Se ejecuta después de que el componente se monta en el DOM. Ideal para peticiones API.
+
+b) Actualización (Updating):
+   - shouldComponentUpdate(): Retorna true o false para decidir si actualizar.
+   - render(): Se ejecuta nuevamente.
+   - componentDidUpdate(): Se ejecuta después de la actualización.
+
+c) Desmontaje (Unmounting):
+   - componentWillUnmount(): Se ejecuta antes de que el componente se elimine del DOM. Ideal para limpiar eventos.
+
+En Componentes Funcionales con Hooks:
+
+El hook useEffect reemplaza los métodos de ciclo de vida:
+
+useEffect(() => {
+  // Se ejecuta después del renderizado (como componentDidMount)
+  console.log("Componente montado");
+  
+  return () => {
+    // Se ejecuta antes de desmontar (como componentWillUnmount)
+    console.log("Componente desmontado");
+  };
+}, []); // Array de dependencias vacío: se ejecuta una sola vez
+
+useEffect(() => {
+  // Se ejecuta cada vez que 'contador' cambia
+  console.log("Contador actualizado");
+}, [contador]); // Array de dependencias con variables
+
+---
+
+6. HOOKS
+
+Los Hooks son funciones que permiten usar estado y otras características de React en componentes funcionales. Fueron introducidos en React 16.8.
+
+Hooks Principales:
+
+a) useState:
+   const [estado, setEstado] = useState(valorInicial);
+   - Permite agregar estado a componentes funcionales.
+
+b) useEffect:
+   useEffect(() => {
+     // Código a ejecutar
+   }, [dependencias]);
+   - Maneja efectos secundarios (peticiones, suscripciones, etc.).
+
+c) useContext:
+   const valor = useContext(MiContexto);
+   - Accede a un Context sin anidar componentes.
+
+d) useReducer:
+   const [estado, dispatch] = useReducer(reducer, estadoInicial);
+   - Para lógica compleja de estado.
+
+e) useCallback:
+   const memoizedCallback = useCallback(() => {}, [dependencias]);
+   - Memoiza una función para evitar re-renders.
+
+f) useMemo:
+   const memoizedValue = useMemo(() => {}, [dependencias]);
+   - Memoiza un valor para optimizar rendimiento.
+
+g) useRef:
+   const ref = useRef(null);
+   - Accede directamente a elementos del DOM.
+
+Reglas de Hooks:
+
+- Solo se pueden llamar en el nivel superior de un componente funcional.
+- No se deben llamar dentro de loops o condicionales.
+- Se deben llamar siempre en el mismo orden.
+- Se pueden crear custom hooks combinando hooks existentes.
+
+---
+
+7. VIRTUAL DOM
+
+El Virtual DOM es una representación abstracta del DOM real, mantenida por React en memoria.
+
+Cómo Funciona:
+
+1. Cuando el state o props cambian, React crea un nuevo Virtual DOM.
+2. React compara (diff algorithm) el nuevo Virtual DOM con el anterior.
+3. React identifica solo los cambios necesarios.
+4. React actualiza solo esas partes específicas en el DOM real (reconciliation).
+
+Ventajas:
+
+- Mejor rendimiento: Actualizar el DOM real es costoso; React minimiza estas operaciones.
+- Abstracción: Los desarrolladores no necesitan manipular el DOM directamente.
+- Consistencia: Asegura que la UI siempre refleja el estado actual.
+
+Este proceso se conoce como "Reconciliation" y es una de las características que hace a React tan eficiente.
+
+---
+
+8. RENDERIZADO
+
+El renderizado es el proceso de convertir componentes React a elementos del DOM.
+
+Renderizado Inicial:
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <App />
+);
+
+Re-renderizado:
+
+- Ocurre cuando la Props o State de un componente cambia.
+- React actualiza el Virtual DOM.
+- Solo se actualizan las partes del DOM real que han cambiado.
+
+Métodos de Renderizado:
+
+a) Componentes Funcionales:
+   return <h1>Contenido</h1>;
+
+b) Componentes de Clase:
+   render() {
+     return <h1>Contenido</h1>;
+   }
+
+Renderizado Condicional:
+
+const componente = condicion ? <ComponenteA /> : <ComponenteB />;
+
+Renderizado de Listas:
+
+{items.map((item, index) => (
+  <li key={index}>{item}</li>
+))}
+
+---
+
+9. MANEJO DE EVENTOS
+
+Los eventos en React se manejan de forma similar a HTML, pero con algunas diferencias.
+
+Características:
+
+- Los nombres de eventos están en camelCase: onClick, onChange, onSubmit.
+- Se pasan funciones, no strings.
+- El evento se pasa como parámetro `e` (SyntheticEvent).
+
+Ejemplos:
+
+// Clic
+<button onClick={handleClick}>Click</button>
+
+// Cambio
+<input onChange={(e) => setValor(e.target.value)} />
+
+// Doble clic
+<div onDoubleClick={handleDoubleClick}>Doble clic</div>
+
+// Sobre el mouse
+<div onMouseEnter={handleEnter}>Entra</div>
+
+// Envío de formulario
+<form onSubmit={handleSubmit}>
+  <input type="text" />
+  <button type="submit">Enviar</button>
+</form>
+
+Binding de This (en Componentes de Clase):
+
+class MiComponente extends React.Component {
+  handleClick() {
+    console.log(this); // 'this' será undefined sin binding
+  }
+  
+  // Opción 1: Binding en constructor
+  constructor(props) {
+    super(props);
+    this.handleClick = this.handleClick.bind(this);
+  }
+  
+  // Opción 2: Arrow function
+  handleClick = () => {
+    console.log(this); // 'this' está correctamente vinculado
+  }
+}
+
+---
+
+10. KEYS EN LISTAS
+
+Las Keys son atributos únicos que ayudan a React a identificar qué elementos han cambiado en una lista.
+
+Por Qué Importan:
+
+- Mejoran el rendimiento.
+- Preservan el estado de los componentes dentro de listas.
+- Evitan bugs cuando se insertan, eliminan o reordenan elementos.
+
+Ejemplo:
+
+{items.map((item) => (
+  <li key={item.id}>{item.nombre}</li>
+))}
+
+Mejores Prácticas:
+
+- Usar IDs únicos como keys (preferible).
+- Evitar usar el índice como key si la lista puede ser reordenada.
+- Las keys no se pueden acceder como props dentro del componente.
+
+---
+
+11. UNIDIRECCIONALIDAD DEL FLUJO DE DATOS
+
+React sigue un patrón unidireccional:
+
+Padre -> Props -> Hijo
+Estado -> Renderizado -> UI
+
+Las Características:
+
+- El flujo de datos siempre es hacia abajo (de padres a hijos).
+- Los hijos no pueden modificar directamente las props.
+- Si un hijo necesita comunicarse con el padre, pasa una función de callback.
+
+Ejemplo:
+
+// Padre
+function Padre() {
+  const [contador, setContador] = useState(0);
+  
+  return (
+    <Hijo valor={contador} onIncrement={() => setContador(contador + 1)} />
+  );
+}
+
+// Hijo
+function Hijo({ valor, onIncrement }) {
+  return (
+    <div>
+      <p>{valor}</p>
+      <button onClick={onIncrement}>Incrementar</button>
+    </div>
+  );
+}
+
+---
+
+12. CONTEXT API (Compartir Estado Global)
+
+Para evitar "prop drilling" (pasar props a través de muchos niveles), React proporciona Context.
+
+Creación de un Context:
+
+const MiContexto = React.createContext();
+
+Proveedor (Provider):
+
+function App() {
+  const [usuario] = useState({ nombre: "Juan" });
+  
+  return (
+    <MiContexto.Provider value={usuario}>
+      <Hijo />
+    </MiContexto.Provider>
+  );
+}
+
+Consumo del Context:
+
+function Componente() {
+  const usuario = useContext(MiContexto);
+  return <p>Hola, {usuario.nombre}</p>;
+}
+
+---
+
+CONCLUSIÓN
+
+React es una poderosa herramienta para construir interfaces de usuario modernas, eficientes y mantenibles. Sus conceptos fundamentales (componentes, estado, props, hooks) permiten crear aplicaciones web escalables. La combinación de Virtual DOM, renderizado declarativo y flujo unidireccional hace que React sea ideal para proyectos de cualquier tamaño.
+
+El aprendizaje de React es progresivo: primero dominar componentes y props, luego estado y hooks, y finalmente patrones avanzados como Context y Reducers.

@@ -1,0 +1,43 @@
+Arquitectura del Código
+
+Este workspace contiene un proyecto React con una estructura organizada en múltiples carpetas. A continuación, se describe la arquitectura general basada en la estructura de archivos y carpetas:
+
+1. **Raíz del Proyecto**:
+   - `package.json`: Define las dependencias y scripts del proyecto principal.
+   - `index.js`: Punto de entrada principal de la aplicación.
+   - `craco.config.js`: Configuración para Create React App Config Override (CRACO), usado para personalizar la configuración de Webpack.
+   - `webpack.config.js`: Configuración adicional de Webpack.
+   - `README.md`: Documentación del proyecto.
+
+2. **Carpeta `public/`**:
+   - `index.html`: Archivo HTML base donde se monta la aplicación React.
+   - Contiene archivos estáticos como `manifest.json` y `robots.txt`.
+
+3. **Carpeta `src/`**:
+   - `index.jsx`: Punto de entrada de React, donde se renderiza la aplicación principal.
+   - `style.css`: Estilos globales.
+   - **Subcarpeta `editor/`**:
+     - `Editor.jsx`: Componente principal del editor.
+     - `index.jsx`: Archivo de exportación para el módulo editor.
+     - `index.module.css`: Estilos modulares para el editor.
+     - `test.jsx`: Componente de prueba.
+     - **Subcarpeta `test/001/`**:
+       - `index.js` e `index.jsx`: Archivos de prueba específicos.
+       - `style.css`: Estilos para las pruebas.
+
+4. **Carpeta `mi-mvp/`**:
+   - Un subproyecto separado, probablemente un Minimum Viable Product (MVP).
+   - `package.json`: Dependencias específicas del MVP.
+   - `README.md`: Documentación del MVP.
+   - **Subcarpeta `public/`**:
+     - `index.html`, `manifest.json`, `robots.txt`: Archivos estáticos para el MVP.
+   - **Subcarpeta `src/`**:
+     - `App.js`: Componente principal de la aplicación MVP.
+     - `App.css`: Estilos para App.
+     - `App.test.js`: Pruebas para App.
+     - `index.js`: Punto de entrada del MVP.
+     - `index.css`: Estilos globales del MVP.
+     - `reportWebVitals.js`: Para medir el rendimiento.
+     - `setupTests.js`: Configuración de pruebas.
+
+La arquitectura sigue el patrón típico de React con separación de concerns: componentes en `src/`, configuración en la raíz, y un subproyecto independiente en `mi-mvp/`. El proyecto principal parece centrado en un editor, mientras que `mi-mvp/` es una aplicación React estándar creada con Create React App.
